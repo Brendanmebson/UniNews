@@ -1,0 +1,289 @@
+{
+  "announcements": [
+    {
+      "id": "1",
+      "title": "Mid-Semester Examination Schedule Released",
+      "content": "The mid-semester examination schedule for all departments has been published. Students are advised to check their department portals for specific dates and venues. Exams will commence from December 15th, 2024. Please ensure you have your student ID cards ready. Contact the examination office for any clarifications.",
+      "summary": "Mid-semester exams start December 15th. Check department portals for schedule.",
+      "category": "Academic",
+      "priority": "high",
+      "campus": "main",
+      "author": {
+        "name": "Dr. Sarah Johnson",
+        "role": "Academic Dean",
+        "avatar": "https://i.pravatar.cc/150?img=1"
+      },
+      "createdAt": "2024-11-20T10:30:00Z",
+      "updatedAt": "2024-11-20T10:30:00Z",
+      "views": 1255,
+      "reactions": {
+        "helpful": 2
+      },
+      "tags": [
+        "exams",
+        "schedule",
+        "academic"
+      ],
+      "attachments": [],
+      "isUrgent": true,
+      "isPinned": true
+    },
+    {
+      "id": "2",
+      "title": "Annual Tech Fest 2024 - Registration Open",
+      "content": "We're excited to announce our Annual Tech Fest 2024! Join us for three days of innovation, workshops, competitions, and networking. Featured events include: Hackathon (48 hours), AI/ML Workshop, Startup Pitch Competition, Tech Talks by industry leaders. Register now at techfest.uninews.edu. Early bird registration ends November 30th with 20% discount!",
+      "summary": "Tech Fest 2024: 3-day event with hackathon, workshops, and competitions. Register by Nov 30 for discount.",
+      "category": "Events",
+      "priority": "medium",
+      "campus": "main",
+      "author": {
+        "name": "Tech Club President",
+        "role": "Student Organization",
+        "avatar": "https://i.pravatar.cc/150?img=2"
+      },
+      "createdAt": "2024-11-19T14:20:00Z",
+      "updatedAt": "2024-11-19T14:20:00Z",
+      "views": 893,
+      "reactions": {
+        "helpful": 234,
+        "important": 67
+      },
+      "tags": [
+        "events",
+        "technology",
+        "competition"
+      ],
+      "attachments": [
+        {
+          "name": "TechFest_Brochure.pdf",
+          "url": "#"
+        }
+      ],
+      "isUrgent": false,
+      "isPinned": false
+    },
+    {
+      "id": "3",
+      "title": "Library Hours Extended During Exam Period",
+      "content": "To support students during the examination period, the main library will extend its operating hours. New timings: Weekdays: 6:00 AM - 11:00 PM, Weekends: 8:00 AM - 10:00 PM. Additional study rooms and computer labs will also be available. Silent zones will be strictly enforced.",
+      "summary": "Library extends hours during exams: Weekdays 6AM-11PM, Weekends 8AM-10PM.",
+      "category": "General",
+      "priority": "low",
+      "campus": "main",
+      "author": {
+        "name": "Library Services",
+        "role": "Administrative",
+        "avatar": "https://i.pravatar.cc/150?img=3"
+      },
+      "createdAt": "2024-11-18T09:15:00Z",
+      "updatedAt": "2024-11-18T09:15:00Z",
+      "views": 567,
+      "reactions": {
+        "helpful": 145,
+        "important": 23
+      },
+      "tags": [
+        "library",
+        "facilities",
+        "exams"
+      ],
+      "attachments": [],
+      "isUrgent": false,
+      "isPinned": false
+    },
+    {
+      "id": "4",
+      "title": "Campus Network Maintenance - November 25th",
+      "content": "The IT department will perform essential network maintenance on November 25th from 2:00 AM to 6:00 AM. Internet and intranet services will be temporarily unavailable during this period. Please plan your work accordingly. Emergency contact: IT Helpdesk +1-555-0199.",
+      "summary": "Network maintenance Nov 25, 2AM-6AM. Internet will be down.",
+      "category": "Emergency",
+      "priority": "high",
+      "campus": "all",
+      "author": {
+        "name": "IT Department",
+        "role": "Technical Services",
+        "avatar": "https://i.pravatar.cc/150?img=4"
+      },
+      "createdAt": "2024-11-21T08:00:00Z",
+      "updatedAt": "2024-11-21T08:00:00Z",
+      "views": 2106,
+      "reactions": {
+        "helpful": 79
+      },
+      "tags": [
+        "maintenance",
+        "it",
+        "emergency"
+      ],
+      "attachments": [],
+      "isUrgent": true,
+      "isPinned": true
+    },
+    {
+      "id": "5",
+      "title": "Career Fair 2025 - Meet Top Employers",
+      "content": "Don't miss the biggest career fair of the year! Over 100 companies including Google, Microsoft, Amazon, and local startups will be recruiting. Date: December 5th, 2025. Venue: University Auditorium. Bring multiple copies of your resume. Professional attire required. Pre-register to get priority access to company booths.",
+      "summary": "Career Fair Dec 5th with 100+ companies. Pre-register for priority access.",
+      "category": "Events",
+      "priority": "medium",
+      "campus": "main",
+      "author": {
+        "name": "Career Services",
+        "role": "Student Affairs",
+        "avatar": "https://i.pravatar.cc/150?img=5"
+      },
+      "createdAt": "2024-11-17T11:45:00Z",
+      "updatedAt": "2024-11-17T11:45:00Z",
+      "views": 1458,
+      "reactions": {
+        "helpful": 389,
+        "important": 267
+      },
+      "tags": [
+        "career",
+        "jobs",
+        "networking"
+      ],
+      "attachments": [
+        {
+          "name": "Company_List.pdf",
+          "url": "#"
+        }
+      ],
+      "isUrgent": false,
+      "isPinned": true
+    }
+  ],
+  "users": [
+    {
+      "id": "1",
+      "email": "admin@uninews.edu",
+      "password": "admin123",
+      "name": "Admin User",
+      "role": "admin",
+      "campus": "main",
+      "avatar": "https://i.pravatar.cc/150?img=10",
+      "preferences": {
+        "theme": "light",
+        "notifications": true,
+        "categories": [
+          "Academic",
+          "Events",
+          "General",
+          "Emergency"
+        ]
+      }
+    },
+    {
+      "id": "2",
+      "email": "student@uninews.edu",
+      "password": "student123",
+      "name": "John Student",
+      "role": "student",
+      "campus": "main",
+      "avatar": "https://i.pravatar.cc/150?img=11",
+      "preferences": {
+        "theme": "dark",
+        "notifications": true,
+        "categories": [
+          "Academic",
+          "Events"
+        ]
+      }
+    }
+  ],
+  "campuses": [
+    {
+      "id": "main",
+      "name": "Main Campus",
+      "location": "Downtown",
+      "color": "#1976d2"
+    },
+    {
+      "id": "north",
+      "name": "North Campus",
+      "location": "North District",
+      "color": "#2e7d32"
+    },
+    {
+      "id": "south",
+      "name": "South Campus",
+      "location": "South District",
+      "color": "#ed6c02"
+    }
+  ],
+  "forums": [
+    {
+      "id": "1",
+      "title": "Tips for Acing Mid-Semester Exams",
+      "content": "Share your study strategies and tips for upcoming exams!",
+      "author": {
+        "id": "2",
+        "name": "John Student",
+        "avatar": "https://i.pravatar.cc/150?img=11"
+      },
+      "category": "Academic",
+      "campus": "main",
+      "createdAt": "2024-11-21T15:30:00Z",
+      "replies": 23,
+      "views": 456,
+      "tags": [
+        "exams",
+        "study-tips"
+      ]
+    },
+    {
+      "id": "2",
+      "title": "Looking for Hackathon Team Members",
+      "content": "Need 2 more developers for Tech Fest hackathon. Skills needed: React, Node.js",
+      "author": {
+        "id": "2",
+        "name": "John Student",
+        "avatar": "https://i.pravatar.cc/150?img=11"
+      },
+      "category": "Events",
+      "campus": "main",
+      "createdAt": "2024-11-20T12:00:00Z",
+      "replies": 15,
+      "views": 234,
+      "tags": [
+        "hackathon",
+        "teamwork"
+      ]
+    },
+    {
+      "id": "f0e6",
+      "title": "Hi",
+      "content": "How are you",
+      "author": {
+        "id": "1",
+        "name": "Admin User",
+        "avatar": "https://i.pravatar.cc/150?img=10"
+      },
+      "category": "General",
+      "campus": "main",
+      "createdAt": "2025-12-05T06:56:14.983Z",
+      "replies": 0,
+      "views": 0,
+      "tags": [
+        "Hi"
+      ]
+    }
+  ],
+  "forumReplies": [
+    {
+      "id": "1",
+      "forumId": "1",
+      "content": "I recommend using the Pomodoro technique - 25 min study, 5 min break!",
+      "author": {
+        "id": "2",
+        "name": "Sarah Chen",
+        "avatar": "https://i.pravatar.cc/150?img=12"
+      },
+      "createdAt": "2024-11-21T16:00:00Z",
+      "likes": 12
+    }
+  ],
+  "bookmarks": [],
+  "notifications": []
+}

@@ -1,73 +1,163 @@
-# React + TypeScript + Vite
+# 🎓 UniNews - Campus Digital Noticeboard Platform
+A modern, real-time digital noticeboard platform for campus communication with AI-powered features, multi-campus support, and community engagement.
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## ✨ Features
 
-Currently, two official plugins are available:
+- 📢 Real-time Announcements - Live updates with auto-refresh
+- 🤖 AI Chatbot - Intelligent assistant for queries
+- 🔊 Text-to-Speech - Voice announcements for accessibility
+- 🏫 Multi-Campus Support - Manage multiple locations
+- 💬 Community Forums - Discussion boards
+- 🎯 Smart Categorization - Academic, Events, Emergency, General
+- 🔍 Advanced Search - Find content quickly
+- 📱 Responsive Design - Works on all devices
+- 🌓 Dark/Light Mode - Customizable themes
+- 👤 User Profiles - Personalized experience
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## 🚀 Quick Start
+### Installation
+Clone repository
+```
+git clone https://github.com/yourusername/uninews.git
+cd uninews
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## Install dependencies
 ```
+npm install
+```
+## Start dev servers (Vite + JSON Server)
+```
+npm run dev
+```
+
+Open `http://localhost:5173` in your browser.
+
+## Demo Credentials
+
+**Admin:** admin@uninews.edu / admin123  
+**Student:** student@uninews.edu / student123
+
+## 📁 Project Structure
+```
+uninews/
+├── src/
+│   ├── components/     # UI components
+│   ├── pages/          # Page components
+│   ├── services/       # API services
+│   ├── store/          # State management
+│   ├── types/          # TypeScript types
+│   ├── utils/          # Utilities
+│   └── styles/         # Themes
+├── db.json            # Mock database
+└── package.json
+```
+# 🛠️ Tech Stack
+
+- React 18 + TypeScript
+- Vite - Build tool
+- Material-UI - Components
+- React Router - Navigation
+- React Query - Data fetching
+- Zustand - State management
+- JSON Server - Mock API
+
+# 🎯 Usage
+## Students
+
+- Browse and search announcements
+- Filter by category and campus
+- Use text-to-speech for accessibility
+- Participate in forums
+- Chat with AI assistant
+- Bookmark favorites
+
+## Admins
+
+- Create/edit/delete announcements
+- Rich text editor with formatting
+- Set priorities and pin important posts
+- View analytics dashboard
+- Manage categories and tags
+
+# 🔧 Configuration
+Create .env file:
+```
+envVITE_API_URL=http://localhost:3001
+VITE_APP_NAME=UniNews
+```
+## 🚀 Deployment
+Build for production
+```
+npm run build
+```
+## Preview build
+```
+npm run preview
+```
+- Deploy to Netlify
+
+- Push to GitHub
+- Connect repository to Netlify
+- Build command: npm run build
+- Publish directory: dist
+
+## 🎨 Customization
+Add New Category
+### typescript// src/utils/constants.ts
+```
+export const CATEGORIES = [
+  { value: 'NewCategory', label: 'New Category', color: '#color' }
+];
+Change Theme
+typescript// src/styles/theme.ts
+primary: {
+  main: '#your-color'
+}
+```
+
+## 📚 API Endpoints
+```
+GET    /announcements          # Get all
+POST   /announcements          # Create (Admin)
+PATCH  /announcements/:id      # Update (Admin)
+DELETE /announcements/:id      # Delete (Admin)
+
+GET    /forums                 # Get discussions
+POST   /forums                 # Create discussion
+GET    /forumReplies           # Get replies
+POST   /forumReplies           # Create reply
+```
+
+## 🐛 Troubleshooting
+ Port already in use
+```
+npx kill-port 5173
+```
+
+## Clear cache
+```
+rm -rf node_modules dist
+npm install
+```
+## 🤝 Contributing
+
+- Fork the repository
+- Create feature branch (git checkout -b feature/Feature)
+- Commit changes (git commit -m 'Add Feature')
+- Push to branch (git push origin feature/Feature)
+- Open Pull Request
+
+## 📄 License
+MIT License - see LICENSE file for details
+## 👨‍💻 Author
+Brendan - Fullstack Developer
+- GitHub: @Brendanmebson
+## 🙏 Acknowledgments
+
+- Material-UI for components
+- React team for the framework
+- Open source community
+
+
+Made with ❤️ for campus communities worldwide React + TypeScript + Vite

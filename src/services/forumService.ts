@@ -1,29 +1,26 @@
-import api from './api';
 import type { Forum, ForumReply } from '../types';
 
 export const forumService = {
   getAllForums: async (params?: { category?: string; campus?: string }) => {
-    const { data } = await api.get<Forum[]>('/forums', { params });
-    return data;
+    const res = await fetch("/db.json");
+    const json = await res.json();
+    let forums: Forum[] = json.forums || [];
+
+    if (params?.category) forums = forums.filter(f => f.category === params.category);
+    if (params?.campus) forums = forums.filter(f => f.campus === params.campus);
+
+    return forums;
   },
 
   getForumById: async (id: string) => {
-    const { data } = await api.get<Forum>(`/forums/${id}`);
-    return data;
-  },
-
-  createForum: async (forum: Partial<Forum>) => {
-    const { data } = await api.post<Forum>('/forums', forum);
-    return data;
+    const res = await fetch("/db.json");
+    const json = await res.json();
+    return (json.forums || []).find((f: Forum) => f.id === id) || null;
   },
 
   getReplies: async (forumId: string) => {
-    const { data } = await api.get<ForumReply[]>(`/forumReplies?forumId=${forumId}`);
-    return data;
-  },
-
-  createReply: async (reply: Partial<ForumReply>) => {
-    const { data } = await api.post<ForumReply>('/forumReplies', reply);
-    return data;
-  },
+    const res = await fetch("/db.json");
+    const json = await res.json();
+    return (json.forumReplies || []).filter((r: ForumReply) => r.forumId === forumId);
+  }
 };

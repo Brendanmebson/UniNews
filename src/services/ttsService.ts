@@ -1,42 +1,17 @@
 export const ttsService = {
-  speak: (text: string, rate: number = 1, pitch: number = 1) => {
+  speak: (text: string, rate = 1, pitch = 1) => {
     if ('speechSynthesis' in window) {
-      // Cancel any ongoing speech
       window.speechSynthesis.cancel();
-
       const utterance = new SpeechSynthesisUtterance(text);
       utterance.rate = rate;
       utterance.pitch = pitch;
       utterance.volume = 1;
-
       window.speechSynthesis.speak(utterance);
-    } else {
-      console.error('Text-to-speech not supported');
-    }
+    } else console.error('Text-to-speech not supported');
   },
 
-  pause: () => {
-    if ('speechSynthesis' in window) {
-      window.speechSynthesis.pause();
-    }
-  },
-
-  resume: () => {
-    if ('speechSynthesis' in window) {
-      window.speechSynthesis.resume();
-    }
-  },
-
-  stop: () => {
-    if ('speechSynthesis' in window) {
-      window.speechSynthesis.cancel();
-    }
-  },
-
-  isSpeaking: (): boolean => {
-    if ('speechSynthesis' in window) {
-      return window.speechSynthesis.speaking;
-    }
-    return false;
-  },
+  pause: () => { if ('speechSynthesis' in window && window.speechSynthesis.speaking) window.speechSynthesis.pause(); },
+  resume: () => { if ('speechSynthesis' in window && window.speechSynthesis.paused) window.speechSynthesis.resume(); },
+  stop: () => { if ('speechSynthesis' in window && window.speechSynthesis.speaking) window.speechSynthesis.cancel(); },
+  isSpeaking: () => 'speechSynthesis' in window && window.speechSynthesis.speaking,
 };

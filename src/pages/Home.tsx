@@ -47,12 +47,10 @@ export const Home = () => {
     return new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime();
   });
 
+  // Handle reactions (updated for new service)
   const handleReaction = async (id: string, type: 'helpful' | 'important') => {
-    const announcement = announcements.find((a: Announcement) => a.id === id);
-    if (announcement) {
-      await announcementService.addReaction(id, type, announcement.reactions[type]);
-      refetch();
-    }
+    await announcementService.addReaction(id, type);
+    refetch();
   };
 
   // Scroll to top button

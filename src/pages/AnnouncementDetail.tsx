@@ -13,15 +13,7 @@ import {
   Divider,
   CircularProgress,
 } from '@mui/material';
-import {
-  ArrowBack,
-  ThumbUp,
-  PriorityHigh,
-  Share,
-  Bookmark,
-  VolumeUp,
-  VolumeOff,
-} from '@mui/icons-material';
+import { ArrowBack, ThumbUp, PriorityHigh, Share, Bookmark, VolumeUp, VolumeOff } from '@mui/icons-material';
 import { announcementService } from '../services/announcementService';
 import { formatFullDate } from '../utils/dateFormatter';
 import { CATEGORIES } from '../utils/constants';
@@ -34,7 +26,7 @@ export const AnnouncementDetail = () => {
   const navigate = useNavigate();
   const [isSpeaking, setIsSpeaking] = useState(false);
 
-  const { data: announcement, isLoading } = useQuery({
+  const { data: announcement, isLoading, refetch } = useQuery({
     queryKey: ['announcement', id],
     queryFn: () => announcementService.getById(id!),
     enabled: !!id,
@@ -42,13 +34,18 @@ export const AnnouncementDetail = () => {
 
   useEffect(() => {
     if (announcement) {
-      announcementService.incrementViews(announcement.id, announcement.views);
+      announcementService.incrementViews(announcement.id).then(() => refetch());
     }
-  }, [announcement]);
+  }, [announcement, refetch]);
+
+  const handleReaction = async (type: 'helpful' | 'important') => {
+    if (!announcement) return;
+    await announcementService.addReaction(announcement.id, type);
+    refetch();
+  };
 
   const handleTTS = () => {
     if (!announcement) return;
-
     if (isSpeaking) {
       ttsService.stop();
       setIsSpeaking(false);
@@ -57,9 +54,7 @@ export const AnnouncementDetail = () => {
       ttsService.speak(textToSpeak);
       setIsSpeaking(true);
 
-      setTimeout(() => {
-        setIsSpeaking(false);
-      }, textToSpeak.length * 50);
+      setTimeout(() => setIsSpeaking(false), textToSpeak.length * 50);
     }
   };
 
@@ -109,16 +104,9 @@ export const AnnouncementDetail = () => {
       <Paper elevation={3} sx={{ p: 4 }}>
         {/* Header */}
         <Stack direction="row" spacing={1} alignItems="center" mb={3}>
-          <Chip
-            label={announcement.category}
-            sx={{ bgcolor: category?.color, color: 'white', fontWeight: 600 }}
-          />
-          {announcement.isUrgent && (
-            <Chip icon={<PriorityHigh />} label="Urgent" color="error" />
-          )}
-          {announcement.isPinned && (
-            <Chip label="Pinned" sx={{ bgcolor: 'warning.main', color: 'white' }} />
-          )}
+          <Chip label={announcement.category} sx={{ bgcolor: category?.color, color: 'white', fontWeight: 600 }} />
+          {announcement.isUrgent && <Chip icon={<PriorityHigh />} label="Urgent" color="error" />}
+          {announcement.isPinned && <Chip label="Pinned" sx={{ bgcolor: 'warning.main', color: 'white' }} />}
         </Stack>
 
         {/* Title */}
@@ -149,7 +137,7 @@ export const AnnouncementDetail = () => {
         {/* Tags */}
         {announcement.tags.length > 0 && (
           <Stack direction="row" spacing={1} mb={3} flexWrap="wrap" gap={1}>
-            {announcement.tags.map((tag) => (
+            {announcement.tags.map((tag: string) => (
               <Chip key={tag} label={`#${tag}`} variant="outlined" />
             ))}
           </Stack>
@@ -161,7 +149,7 @@ export const AnnouncementDetail = () => {
             <Typography variant="subtitle2" gutterBottom>
               Attachments:
             </Typography>
-            {announcement.attachments.map((attachment) => (
+            {announcement.attachments.map((attachment: any) => (
               <Button key={attachment.name} variant="outlined" sx={{ mr: 1 }}>
                 {attachment.name}
               </Button>
@@ -174,30 +162,10 @@ export const AnnouncementDetail = () => {
         {/* Actions */}
         <Stack direction="row" spacing={2} justifyContent="space-between" alignItems="center">
           <Stack direction="row" spacing={2}>
-            <Button
-              startIcon={<ThumbUp />}
-              variant="outlined"
-              onClick={() =>
-                announcementService.addReaction(
-                  announcement.id,
-                  'helpful',
-                  announcement.reactions.helpful
-                )
-              }
-            >
+            <Button startIcon={<ThumbUp />} variant="outlined" onClick={() => handleReaction('helpful')}>
               Helpful ({announcement.reactions.helpful})
             </Button>
-            <Button
-              startIcon={<PriorityHigh />}
-              variant="outlined"
-              onClick={() =>
-                announcementService.addReaction(
-                  announcement.id,
-                  'important',
-                  announcement.reactions.important
-                )
-              }
-            >
+            <Button startIcon={<PriorityHigh />} variant="outlined" onClick={() => handleReaction('important')}>
               Important ({announcement.reactions.important})
             </Button>
           </Stack>

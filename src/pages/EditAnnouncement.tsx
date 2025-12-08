@@ -34,7 +34,7 @@ export const EditAnnouncement = () => {
   return (
     <Container maxWidth="lg" sx={{ py: 4 }}>
       <AnnouncementForm
-        initialData={announcement}
+        initialData={announcement!}
         onSubmit={async (data: Partial<Announcement>) => {
           await updateMutation.mutateAsync(data);
         }}

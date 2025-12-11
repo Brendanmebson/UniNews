@@ -14,6 +14,11 @@ A modern, real-time digital noticeboard platform for campus communication with A
 - 🌓 Dark/Light Mode - Customizable themes
 - 👤 User Profiles - Personalized experience
 
+<img width="1261" height="739" alt="Screenshot 2025-12-05 at 2 17 05 AM" src="https://github.com/user-attachments/assets/d4dc2905-60b0-440e-9866-1033feaffb15" />
+<img width="1248" height="738" alt="Screenshot 2025-12-05 at 2 18 38 AM" src="https://github.com/user-attachments/assets/1ab7863c-0f52-4b23-8b0d-7a02131ca3af" />
+<img width="1249" height="739" alt="Screenshot 2025-12-05 at 2 18 03 AM" src="https://github.com/user-attachments/assets/9b4469dc-0c65-494d-9e67-f88689437b39" />
+<img width="1250" height="741" alt="Screenshot 2025-12-05 at 2 17 38 AM" src="https://github.com/user-attachments/assets/628ba365-6504-4840-b6f3-6fd3b9b36127" />
+
 ## 🚀 Quick Start
 ### Installation
 Clone repository
@@ -37,6 +42,7 @@ Open `http://localhost:5173` in your browser.
 
 **Admin:** admin@uninews.edu / admin123  
 **Student:** student@uninews.edu / student123
+
 
 ## 📁 Project Structure
 ```

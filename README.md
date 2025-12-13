@@ -2,7 +2,7 @@
 A modern, real-time digital noticeboard platform for campus communication with AI-powered features, multi-campus support, and community engagement.
 
 ## Url
-uninews-demo.vercel.app
+https://uninews-demo.vercel.app
 
 ## ✨ Features
 

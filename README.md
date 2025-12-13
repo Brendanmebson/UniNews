@@ -1,6 +1,9 @@
 # 🎓 UniNews - Campus Digital Noticeboard Platform
 A modern, real-time digital noticeboard platform for campus communication with AI-powered features, multi-campus support, and community engagement.
 
+## Url
+uninews-demo.vercel.app
+
 ## ✨ Features
 
 - 📢 Real-time Announcements - Live updates with auto-refresh
